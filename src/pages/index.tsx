@@ -93,7 +93,7 @@ export default function Home() {
 
 	async function fetchTokenAccountsByOwner() {
 		try {
-			const response = await fetch('https://solana-mainnet.api.syndica.io/api-token/7EsTbUp88q2Ed6iNGaFtXjPe18qACv8RfMqEw2qKKWXvfQG1GXNMkLinzNPFUpPfuAkvs1hjF3cyuVtzJoQSFzrFmBf3v6kM9FpHNQxwCbxtaHPCHUcYabqgWuwnMN2E143qxMj9oCKzhnTUYmoxnQJwLjVZjcTDUVqV4KxUXReFzcfJGCU6RrHC8nnT3JgCpyT8m9tL7a4XdPMXdcdkm6pJoJ5m1nxkURKmvd8rQRgc3EtQ5YgokKhyNUQGcU7ub62xjaQHWJnz89BiXt3Swy7QdYLm5gbjx6om7zGs1v2adp3ZCPbWZNrwtVsfnbgihpNRwBnRbmSLnRzg4i2zgTkdbuDHqFomtuu2ALntf95hnh61aoQtr3rsBEuf6MCkWwZaEVcT7xzf9F9oqjKct1SFExYkVzcwAwL9A69cFXHfxWRzCtEcSkRAEs8F7j3bJQ1Z3dEKHHxM87pp275N427kQiGEro3ZsQsvLfMAisRFWRcRy8UAGDZSBAag2CfiSAWQ9tKsUZyFy3VAT1tTcyhR', {
+			const response = await fetch(process.env.NEXT_PUBLIC_SOLANA_RPC_URL ?? 'https://api.mainnet-beta.solana.com', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'text/json'
