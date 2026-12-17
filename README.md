@@ -1,54 +1,73 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with
-[`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NFT-Gated WebGL Game Portal
 
-## Getting Started
+A web portal for the Stray Cat Tribe NFT community. Players connect a Solana wallet,
+the site checks whether the wallet holds a token from the collection, and holders
+unlock a library of Unity WebGL games with a live high-score leaderboard.
 
-First, run the development server:
+The portal hosts four Unity WebGL games: **Speedy Paws**, **Kitty Kaboom**,
+**Fly Kitty!** and **Cubic Tangle**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+## How it works
+
+```
+Wallet connect (Solana wallet adapter)
+        │
+        ▼
+Read the wallet's token accounts over Solana RPC (getTokenAccountsByOwner)
+        │
+        ▼
+Match token mints against the collection's mint list  ──►  no match: locked page + marketplace link
+        │
+        ▼ match (or wallet is on the allow-list)
+Unity WebGL build loads in the page  ──►  scores posted to an online leaderboard
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the
-result.
+- **Gating** is done client-side in `src/pages/index.tsx`: the connected wallet's SPL
+  token accounts are fetched and compared with `public/mintadresses.txt`.
+  An allow-list (`ALLOWED_WALLETS`) covers team and test wallets.
+- **Games** are Unity WebGL builds served from `public/Games/<game>/` and embedded per page
+  (`src/pages/speedypaws.tsx`, `flykitty.tsx`, ...). Navigation waits for the running Unity
+  instance to shut down before switching games.
+- **Leaderboard** for Fly Kitty! is pulled from a hosted leaderboard service and shown as a
+  top-10 table with server status.
+- **Accounts**: Discord sign-in through NextAuth; Firebase/Firestore API routes store user records.
 
-You can start editing the page by modifying `pages/index.tsx`. The page
-auto-updates as you edit the file.
+## Tech stack
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on
-[http://localhost:3000/api/hello](http://localhost:3000/api/hello). This
-endpoint can be edited in `pages/api/hello.ts`.
+| Area | Tools |
+| --- | --- |
+| Web | Next.js 13, React 18, TypeScript, React-Bootstrap |
+| Web3 | Solana wallet adapter, SPL token queries, Metaplex |
+| Games | Unity (C#), WebGL builds |
+| Backend | Next.js API routes, Firebase / Firestore, NextAuth (Discord) |
+| Deploy | Vercel, Docker |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are
-treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead
-of React pages.
+## Run locally
 
-This project uses
-[`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to
-automatically optimize and load Inter, a custom Google Font.
+```bash
+cp .env.example .env.local   # fill in your own keys
+yarn install
+yarn dev
+```
 
-## Learn More
+Then open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+### With Docker
 
--   [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-    features and API.
--   [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+docker compose up --build
+```
 
-You can check out
-[the Next.js GitHub repository](https://github.com/vercel/next.js/) - your
-feedback and contributions are welcome!
+## Project layout
 
-## Deploy on Vercel
+| Path | What |
+| --- | --- |
+| `src/pages/index.tsx` | Shell, navigation, wallet connection and NFT check |
+| `src/pages/<game>.tsx` | One page per game: locked/unlocked view, WebGL embed |
+| `src/pages/api/` | Discord auth and Firestore routes |
+| `src/components/ServerStatus.tsx` | Leaderboard server status indicator |
+| `public/Games/` | Unity WebGL builds |
 
-The easiest way to deploy your Next.js app is to use the
-[Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
-from the creators of Next.js.
+## Author
 
-Check out our
-[Next.js deployment documentation](https://nextjs.org/docs/deployment) for more
-details.
+Yusuf Bektas · [Portfolio](https://agolho.github.io) · [LinkedIn](https://www.linkedin.com/in/yusufbektas/)

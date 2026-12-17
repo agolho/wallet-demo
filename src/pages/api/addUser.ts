@@ -5,13 +5,13 @@ import {initializeApp} from "@firebase/app";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
     const firebaseConfig = {
-        apiKey: "AIzaSyDx0s34dTsZTZXXE26qWSxIyIGCVqrAQHs",
-        authDomain: "strayhub-65a3f.firebaseapp.com",
-        projectId: "strayhub-65a3f",
-        storageBucket: "strayhub-65a3f.appspot.com",
-        messagingSenderId: "322139941913",
-        appId: "1:322139941913:web:bd2ebc51ebe8b905220e88",
-        measurementId: "G-YNYHYPW2XJ"
+        apiKey: process.env.FIREBASE_API_KEY,
+        authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+        projectId: process.env.FIREBASE_PROJECT_ID,
+        storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+        messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+        appId: process.env.FIREBASE_APP_ID,
+        measurementId: process.env.FIREBASE_MEASUREMENT_ID
     };
 
     const app = initializeApp(firebaseConfig);

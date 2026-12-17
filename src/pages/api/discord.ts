@@ -6,8 +6,8 @@ const scopes = ['identify', 'email']
 export default NextAuth({
     providers: [
         DiscordProvider({
-            clientId: process.env.DISCORD_CLIENT_ID ?? "1229422203372699692",
-            clientSecret: process.env.DISCORD_CLIENT_SECRET ?? "xAYSJEYjpX1inDnJ41jPguA7kC7N5Lkz",
+            clientId: process.env.DISCORD_CLIENT_ID as string,
+            clientSecret: process.env.DISCORD_CLIENT_SECRET as string,
             authorization: {params: {scope: scopes.join(' ')}},
         }),
     ],
